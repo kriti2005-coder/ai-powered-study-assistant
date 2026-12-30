@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+google-genai
+groq
+python-dotenv
+sqlalchemy
+pwdlib[argon2]
+python-jose[cryptography]

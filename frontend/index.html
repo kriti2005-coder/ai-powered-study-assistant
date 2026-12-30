@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Powered Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN AND SIGNUP -->
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span>✦</span>
+      AI POWERED <b>STUDY ASSISTANT</b>
+    </div>
+
+    <div id="loginSection">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>LOGIN.</h1>
+      <p class="auth-description">Continue your personal learning journey.</p>
+
+      <form id="loginForm">
+        <label class="field-label" for="loginEmail">EMAIL ADDRESS</label>
+        <input class="text-input" id="loginEmail" type="email"
+          placeholder="Enter your email" required>
+
+        <label class="field-label" for="loginPassword">PASSWORD</label>
+        <input class="text-input" id="loginPassword" type="password"
+          placeholder="Enter your password" required>
+
+        <button class="red-button auth-submit" type="submit">
+          LOGIN →
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <button type="button" id="showSignup">Create account</button>
+      </p>
+    </div>
+
+    <div id="signupSection" class="hidden">
+      <p class="eyebrow">JOIN YOUR STUDY SPACE</p>
+      <h1>SIGN UP.</h1>
+      <p class="auth-description">Create your account to get started.</p>
+
+      <form id="signupForm">
+        <label class="field-label" for="signupName">FULL NAME</label>
+        <input class="text-input" id="signupName" type="text"
+          placeholder="Enter your name" required>
+
+        <label class="field-label" for="signupEmail">EMAIL ADDRESS</label>
+        <input class="text-input" id="signupEmail" type="email"
+          placeholder="Enter your email" required>
+
+        <label class="field-label" for="signupPassword">PASSWORD</label>
+        <input class="text-input" id="signupPassword" type="password"
+          placeholder="Create a password" required minlength="8">
+
+        <button class="red-button auth-submit" type="submit">
+          CREATE ACCOUNT →
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <button type="button" id="showLogin">Login</button>
+      </p>
+    </div>
+  </div>
+</section>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="AI Powered Study Assistant home">
+      <span class="brand-mark">✦</span><span>AI POWERED <b>STUDY ASSISTANT</b></span>
+    </a>
+    <div class="top-actions">
+      <label class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search your notes..." aria-label="Search your notes"></label>
+      <button class="icon-btn" id="notificationBtn" title="Notifications" aria-label="Notifications">♧</button>
+      <button class="profile-btn" id="profileBtn" title="Profile">U</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-link" data-page="upload"><span>⇧</span>Upload Notes</button>
+        <button class="nav-link" data-page="questions"><span>◌</span>Ask Questions</button>
+        <button class="nav-link" data-page="quiz"><span>☷</span>Generate Quiz</button>
+        <button class="nav-link" data-page="notes"><span>▱</span>My Notes</button>
+        <button class="nav-link" data-page="history"><span>◷</span>History</button>
+      </nav>
+      <div class="side-divider"></div>
+      <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Study space</strong><small>Your learning, organised.</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+            <h1>WELCOME BACK, <em id="welcomeName">STUDENT.</em></h1>
+            <p class="subheading">Your personal study companion. Upload notes, ask questions, get explanations and practise with MCQs.</p>
+          </div>
+          <div class="date-chip" id="todayLabel">STUDY MODE ON</div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-go="upload"><span class="quick-icon">⇧</span><strong>UPLOAD NOTES</strong><small>Add PDF study material to your library.</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="questions"><span class="quick-icon">◌</span><strong>ASK QUESTIONS</strong><small>Ask anything about your study material.</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="quiz"><span class="quick-icon">☷</span><strong>GENERATE QUIZ</strong><small>Practise and revise with MCQs.</small><span class="card-arrow">↗</span></button>
+          <button class="quick-card" data-go="notes"><span class="quick-icon">▱</span><strong>MY NOTES</strong><small>View and organise your uploaded files.</small><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="dashboard-panels">
+          <section class="panel ask-panel">
+            <div class="panel-heading">
+              <span class="panel-icon">◌</span>
+              <div><h2>ASK A QUESTION</h2><p>Get started with a topic you are studying.</p></div>
+              <button class="text-link" data-go="questions">OPEN ↗</button>
+            </div>
+            <form id="dashboardQuestionForm" class="question-form">
+              <textarea id="dashboardQuestion" rows="2" placeholder="Type your question here..."></textarea>
+              <button class="red-button send-button" type="submit">ASK&nbsp; →</button>
+            </form>
+            <div class="prompt-row">
+              <button class="prompt-chip" data-prompt="Explain the key concepts in my notes">Explain my notes</button>
+              <button class="prompt-chip" data-prompt="Summarise the main points from my notes">Summarise notes</button>
+              <button class="prompt-chip" data-go="quiz">Make practice questions</button>
+            </div>
+          </section>
+
+          <section class="panel upload-panel">
+            <div class="panel-heading">
+              <span class="panel-icon">⇧</span>
+              <div><h2>UPLOAD YOUR NOTES</h2><p>Supported format: PDF</p></div>
+              <button class="text-link" data-go="upload">OPEN ↗</button>
+            </div>
+            <div class="mini-drop" id="dashboardDrop">
+              <span class="drop-symbol">⇧</span>
+              <strong>Drag & drop your PDF here</strong>
+              <small>or</small>
+              <button class="red-button" id="dashboardChoose">CHOOSE FILE</button>
+              <input class="hidden-file" id="dashboardFile" type="file" accept="application/pdf,.pdf" multiple>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel activity-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>RECENT ACTIVITY</h2></div>
+            <button class="text-link" data-go="history">VIEW ALL →</button>
+          </div>
+          <div id="dashboardActivity" class="activity-list">
+            <div class="empty-state">Your recent uploads and study activity will appear here.</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- UPLOAD NOTES -->
+      <section class="page" id="page-upload">
+        <div class="page-heading">
+          <p class="eyebrow">BUILD YOUR STUDY LIBRARY</p>
+          <h1>UPLOAD <em>NOTES.</em></h1>
+          <p class="subheading">Add your PDF study material and keep everything in one place.</p>
+        </div>
+
+        <section class="panel upload-large">
+          <div class="upload-illustration">⇧</div>
+          <h2>DROP YOUR STUDY MATERIAL HERE</h2>
+          <p>Upload PDF files from your device. Maximum size: 20 MB per file.</p>
+          <div class="large-drop" id="largeDrop">
+            <span>PDF</span>
+            <strong>Drag and drop your files here</strong>
+            <small>or</small>
+            <button class="red-button" id="largeChoose">BROWSE FILES</button>
+            <input class="hidden-file" id="largeFile" type="file" accept="application/pdf,.pdf" multiple>
+          </div>
+          <p class="muted-note">Upload your PDF notes to process them with the AI study assistant.</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR LIBRARY</p><h2>UPLOADED FILES</h2></div>
+            <span class="count-badge" id="uploadCount">0 FILES</span>
+          </div>
+          <div id="uploadList" class="file-list"></div>
+        </section>
+      </section>
+
+      <!-- ASK QUESTIONS -->
+      <section class="page" id="page-questions">
+        <div class="page-heading">
+          <p class="eyebrow">LEARN WITH YOUR MATERIAL</p>
+          <h1>ASK <em>QUESTIONS.</em></h1>
+          <p class="subheading">Type a question and keep your study conversations organised.</p>
+        </div>
+        <section class="panel chat-panel">
+          <div class="chat-top">
+            <div><span class="live-dot"></span><strong>STUDY ASSISTANT</strong></div>
+            <button class="text-link" id="clearChat">CLEAR CHAT</button>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble assistant">
+              <b>Study Assistant</b>
+              <div class="chat-content">
+                <p id="chatWelcome">Hello! What topic would you like to work on today? Upload your notes to use them as a source.</p>
+              </div>
+            </div>
+          </div>
+          <form id="chatForm" class="chat-input-row">
+            <textarea id="chatInput" rows="1" placeholder="Ask a question..." required></textarea>
+            <button class="red-button" type="submit">SEND →</button>
+          </form>
+          <p class="muted-note">Ask questions about your uploaded PDF notes and get AI-generated answers.</p>
+        </section>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="page" id="page-quiz">
+        <div class="page-heading">
+          <p class="eyebrow">TEST WHAT YOU KNOW</p>
+          <h1>GENERATE <em>QUIZ.</em></h1>
+          <p class="subheading">Practise with five multiple-choice questions based on your uploaded notes.</p>
+        </div>
+        <section class="panel quiz-setup" id="quizSetup">
+          <label class="field-label" for="quizTopic">QUIZ TOPIC (OPTIONAL)</label>
+          <input id="quizTopic" class="text-input" placeholder="e.g. DBMS, Computer Networks">
+          <div class="setup-row">
+            <span class="field-label">NUMBER OF QUESTIONS</span>
+            <strong class="fixed-question-count">5 QUESTIONS</strong>
+          </div>
+          <button class="red-button" id="startQuiz">GENERATE QUIZ →</button>
+          <p class="muted-note">The assistant will generate five questions using your uploaded study material.</p>
+        </section>
+        <section class="panel quiz-area hidden" id="quizArea">
+          <div class="quiz-progress">
+            <span id="quizProgressText">QUESTION 1 OF 5</span>
+            <div class="progress-track"><div id="quizProgressBar"></div></div>
+          </div>
+          <h2 id="quizQuestion">Question goes here</h2>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div class="quiz-footer">
+            <span id="quizFeedback" aria-live="polite"></span>
+            <button class="red-button" id="nextQuestion" disabled>NEXT →</button>
+          </div>
+        </section>
+        <section class="panel quiz-result hidden" id="quizResult">
+          <p class="eyebrow">QUIZ COMPLETED</p>
+          <h2 id="quizScore">YOUR SCORE: 0/5</h2>
+          <p id="quizMessage">Nice work. Keep practising.</p>
+          <button class="red-button" id="retryQuiz">TRY ANOTHER QUIZ</button>
+        </section>
+      </section>
+
+      <!-- MY NOTES -->
+      <section class="page" id="page-notes">
+        <div class="page-heading">
+          <p class="eyebrow">ALL YOUR MATERIAL IN ONE PLACE</p>
+          <h1>MY <em>NOTES.</em></h1>
+          <p class="subheading">Manage the study documents you have uploaded.</p>
+        </div>
+        <section class="panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">PERSONAL LIBRARY</p><h2>YOUR DOCUMENTS</h2></div>
+            <button class="red-button" data-go="upload">+ ADD NOTES</button>
+          </div>
+          <div class="toolbar">
+            <input id="notesSearch" class="text-input" placeholder="Search uploaded files...">
+            <select id="notesSort" class="text-input compact-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="notesList" class="file-list"></div>
+        </section>
+      </section>
+
+      <!-- NEW: PDF SUMMARY PAGE -->
+      <section class="page" id="page-summary">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR PERSONAL STUDY MATERIAL</p>
+          <h1>PDF <em>SUMMARY.</em></h1>
+          <p class="subheading">Understand the important concepts from your uploaded document.</p>
+        </div>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELECTED DOCUMENT</p>
+              <h2 id="summaryPageFileName">PDF DOCUMENT</h2>
+            </div>
+            <span class="count-badge" id="summaryPageStatus">WAITING</span>
+          </div>
+
+          <div id="summaryPageContent" class="chat-content summary-content">
+            Your PDF summary will appear here.
+          </div>
+
+          <div class="settings-actions">
+            <button class="red-button" id="summaryAskQuestion">ASK A QUESTION / DOUBT →</button>
+            <button class="outline-button" id="summaryBackToNotes">BACK TO MY NOTES</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="page" id="page-history">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+          <h1>STUDY <em>HISTORY.</em></h1>
+          <p class="subheading">Revisit recent uploads, questions and quiz attempts.</p>
+        </div>
+        <section class="panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">RECENT RECORDS</p><h2>ACTIVITY LOG</h2></div>
+            <button class="text-link" id="clearHistory">CLEAR HISTORY</button>
+          </div>
+          <div id="historyList" class="activity-list"></div>
+        </section>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <p class="eyebrow">MAKE IT YOUR OWN</p>
+          <h1>SETTINGS & <em>PROFILE.</em></h1>
+          <p class="subheading">Manage your local preferences.</p>
+        </div>
+        <section class="panel settings-panel">
+          <div class="settings-profile">
+            <div class="profile-large" id="settingsInitial">U</div>
+            <div>
+              <h2 id="settingsName">STUDENT</h2>
+              <p>Student workspace</p>
+            </div>
+          </div>
+          <label class="field-label" for="displayName">DISPLAY NAME</label>
+          <input class="text-input" id="displayName" placeholder="Enter your name">
+          <label class="field-label" for="emailAddress">EMAIL ADDRESS</label>
+          <input class="text-input" id="emailAddress" type="email" placeholder="Enter your email (optional)">
+          <div class="settings-actions">
+            <button class="red-button" id="saveSettings">SAVE CHANGES</button>
+            <button class="outline-button" id="resetData">RESET DEMO DATA</button>
+          </div>
+          <p class="muted-note">Your display name and preferences are saved locally in this browser. No sign-in or database is required.</p>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>AI POWERED STUDY ASSISTANT</span>
+        <span>YOUR STUDY SPACE. YOUR PACE.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
